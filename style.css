@@ -1,0 +1,87 @@
+/* --- Reset & Pengaturan Dasar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- Container Utama (Card) --- */
+.card-container {
+    background-color: #ffffff;
+    max-width: 500px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.card-container h2 {
+    font-size: 1.4rem;
+    color: #1e293b;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* --- Wrapper & Styling Textarea --- */
+.textarea-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 16px;
+    padding-bottom: 45px; /* Memberi ruang di bawah agar teks tidak tertutup counter */
+    font-size: 1rem;
+    color: #334155;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    outline: none;
+    resize: none; /* Mencegah user mengubah ukuran kotak secara manual */
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efek saat Textarea diklik (Focus) */
+textarea:focus {
+    border-color: #2563eb; /* Biru modern */
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* --- Tempat Angka Counter (Kanan Bawah) --- */
+.counter-box {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    pointer-events: none; /* Biar tidak mengganggu klik di dalam textarea */
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* --- Kondisi Ketika Batas Karakter Tercapai (Dipicu via JS) --- */
+textarea.limit-reached {
+    border-color: #ef4444 !important; /* Merah tegas */
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
+}
+
+.limit-reached + .counter-box {
+    color: #ef4444; /* Angka ikut berubah merah */
+}

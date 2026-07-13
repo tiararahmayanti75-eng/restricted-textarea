@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restricted Textarea UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="card-container">
+        <h2>Write Your Message</h2>
+        <div class="textarea-wrapper">
+            <!-- Atribut maxlength kita set ke 250 untuk membatasi input secara otomatis -->
+            <textarea id="message-input" placeholder="Start typing..." maxlength="250"></textarea>
+            
+            <!-- Tempat menampilkan counter live karakter -->
+            <div class="counter-box">
+                <span id="char-count">0</span> / <span id="max-count">250</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
